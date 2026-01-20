@@ -1,0 +1,42 @@
+[package]
+name = "logosq-hardware-integrator"
+version = "0.1.0"
+edition = "2021"
+authors = ["LogosQ Team"]
+description = "Hardware backend integration for LogosQ quantum computing framework"
+license = "MIT"
+repository = "https://github.com/WeaveITMeta/LogosQ-Hardware-Integrator"
+documentation = "https://docs.rs/logosq-hardware-integrator"
+readme = "README.md"
+keywords = ["quantum", "computing", "hardware", "ibm", "ionq"]
+categories = ["science", "simulation", "api-bindings"]
+rust-version = "1.70"
+
+[features]
+default = ["ibm", "ionq"]
+ibm = []
+ionq = []
+google = []
+rigetti = []
+full = ["ibm", "ionq", "google", "rigetti"]
+
+[dependencies]
+tokio = { version = "1.35", features = ["full"] }
+reqwest = { version = "0.11", features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+async-trait = "0.1"
+tracing = "0.1"
+uuid = { version = "1.6", features = ["v4"] }
+base64 = "0.21"
+chrono = { version = "0.4", features = ["serde"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
+wiremock = "0.5"
+criterion = "0.5"
+
+[[bench]]
+name = "submission_benchmarks"
+harness = false

@@ -1,0 +1,22 @@
+# Build artifacts
+/target/
+/.target/
+
+# Cargo lock file (for libraries)
+Cargo.lock
+
+# Benchmark artifacts
+/benches/target/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug
+*.pdb
